@@ -24,11 +24,11 @@ export const CheckoutCart = () => {
 
   // Large & prominent slider cards data
   const sliderCards = [
-    { title: "Big Fashion Festival", desc: "50% - 80% Off | Top Brands", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&auto=format&fit=crop&q=80", tag: "MEGA SALE" },
-    { title: "Easy 7-Day Returns", desc: "Hassle-free pick-up & refund", img: "https://images.unsplash.com/photo-1556742049-0a67d5538255?w=400&auto=format&fit=crop&q=80", tag: "TRUSTED" },
-    { title: "100% Secure Checkout", desc: "Safe payment processing", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&auto=format&fit=crop&q=80", tag: "PROTECTED" },
-    { title: "Express Home Delivery", desc: "Get orders within 48 hours", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&auto=format&fit=crop&q=80", tag: "FAST" },
-    { title: "Exclusive Festive Deals", desc: "Extra discounts with codes", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=400&auto=format&fit=crop&q=80", tag: "SPECIAL" }
+    { title: "Plastic-Free Living", desc: "Terracotta, bamboo and jute alternatives", img: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=85", tag: "ZERO-WASTE" },
+    { title: "Artisan-Made Essentials", desc: "Handcrafted by trusted rural makers", img: "https://images.unsplash.com/photo-1576020799627-aeac74d58064?auto=format&fit=crop&w=600&q=85", tag: "HANDMADE" },
+    { title: "Natural Fibre Collection", desc: "Khadi, organic cotton and raw linen", img: "https://images.unsplash.com/photo-1599643574634-6c1f6c47f3d9?auto=format&fit=crop&w=600&q=85", tag: "HANDLOOM" },
+    { title: "Plastic-Free Packaging", desc: "Carefully packed in recyclable materials", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=85", tag: "LOW-WASTE" },
+    { title: "Conscious Buyer Rewards", desc: "Sustainable picks with verified eco details", img: "https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=600&q=85", tag: "EARTH-FRIENDLY" }
   ];
 
   const validCoupons = ["WELCOME10", "SAVE20", "FREESHIP", "FESTIVE50"];

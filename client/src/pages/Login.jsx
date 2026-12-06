@@ -24,23 +24,23 @@ export const Login = () => {
         'http://localhost:5000/api/auth/login',
         {
           email,
-          password
+          password,
+          role: role.toLowerCase()
         }
       );
 
       if (res.data.user) {
+        const userRole = String(res.data.user.role || '').trim().toLowerCase();
+        if (userRole !== 'buyer' && userRole !== 'seller') {
+          alert('Your account has an invalid role. Please contact support.');
+          return;
+        }
+
         localStorage.setItem(
           'user',
-          JSON.stringify(res.data.user)
+          JSON.stringify({ ...res.data.user, role: userRole })
         );
-
-        const userRole = res.data.user.role || role;
-
-        if (userRole === 'seller' || role === 'seller') {
-          navigate('/seller');
-        } else {
-          navigate('/dashboard');
-        }
+        navigate(userRole === 'seller' ? '/seller' : '/dashboard');
       }
     } catch (err) {
       alert(

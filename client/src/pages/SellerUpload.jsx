@@ -14,7 +14,7 @@ const SellerUpload = () => {
   const [formData, setFormData] = useState({
     brand: '',
     title: '',
-    category: 'Men Clothing',
+    category: 'Clay & Terracotta',
     price: '',
     offerPrice: '',
     sizes: '',
@@ -145,7 +145,7 @@ const SellerUpload = () => {
     setFormData({
       brand: item.brand || '',
       title: item.title || '',
-      category: item.category || 'Men Clothing',
+      category: item.category || 'Clay & Terracotta',
       price: item.price || '',
       offerPrice: item.offer_price || '',
       sizes: item.sizes || '',
@@ -194,7 +194,7 @@ const SellerUpload = () => {
         setFormData({
           brand: '',
           title: '',
-          category: 'Men Clothing',
+          category: 'Clay & Terracotta',
           price: '',
           offerPrice: '',
           sizes: '',
@@ -307,12 +307,12 @@ const SellerUpload = () => {
           <form onSubmit={handleUpload} className="upload-form">
             <div className="form-row">
               <div className="input-group">
-                <label>Brand Name</label>
-                <input type="text" name="brand" placeholder="e.g., XL Wear" value={formData.brand} onChange={handleChange} required />
+                <label>Artisan Brand Name</label>
+                <input type="text" name="brand" placeholder="e.g., MittiCraft" value={formData.brand} onChange={handleChange} required />
               </div>
               <div className="input-group">
                 <label>Product Title</label>
-                <input type="text" name="title" placeholder="e.g., Casual Shirt" value={formData.title} onChange={handleChange} required />
+                <input type="text" name="title" placeholder="e.g., Handcrafted Terracotta Kulhad Set" value={formData.title} onChange={handleChange} required />
               </div>
             </div>
 
@@ -320,12 +320,11 @@ const SellerUpload = () => {
               <div className="input-group">
                 <label>Category</label>
                 <select name="category" value={formData.category} onChange={handleChange} className="select-box">
-                  <option value="Men Clothing">Men Clothing</option>
-                  <option value="Women Clothing">Women Clothing</option>
-                  <option value="Kids">Kids</option>
-                  <option value="Home">Home</option>
-                  <option value="Beauty">Beauty</option>
-                  <option value="Footwear">Footwear</option>
+                  <option value="Clay & Terracotta">Clay & Terracotta</option>
+                  <option value="Handloom & Natural Fabrics">Handloom & Natural Fabrics</option>
+                  <option value="Bamboo & Woodcraft">Bamboo & Woodcraft</option>
+                  <option value="Zero-Waste & Natural Essentials">Zero-Waste & Natural Essentials</option>
+                  <option value="Zero-Waste">Zero-Waste</option>
                 </select>
               </div>
               <div className="input-group">

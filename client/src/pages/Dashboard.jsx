@@ -4,8 +4,43 @@ import axios from 'axios';
 import logoImg from '../assets/brand.png';
 import './Dashboard.css';
 
+const ecoCatalog = [
+  { id: 101, brand: 'MittiCraft', title: 'Handcrafted Terracotta Kulhad Set (6 pcs)', category: 'Clay & Terracotta', price: 749, offer_price: 599, sizes: 'Set of 6', image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85', description: 'A set of six sun-fired terracotta kulhads shaped and finished by hand by rural potters.', specifications: '100% Biodegradable | Plastic-Free | Handmade by Rural Artisans' },
+  { id: 102, brand: 'Ghar Mitti', title: 'Earthen Clay Water Matka with Brass Tap (5L)', category: 'Clay & Terracotta', price: 1699, offer_price: 1399, sizes: '5 Litre', image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85', description: 'Unglazed 5-litre earthen matka with a fitted brass tap for naturally cool drinking water.', specifications: 'Food-Safe Clay | Brass Tap | Handcrafted | Plastic-Free' },
+  { id: 103, brand: 'Kala Earth', title: 'Traditional Black Clay Cooking Handi with Lid', category: 'Clay & Terracotta', price: 1999, offer_price: 1599, sizes: 'Medium, Large', image: 'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=900&q=85', description: 'A naturally porous black clay handi with matching lid for slow, traditional cooking.', specifications: 'Natural Black Clay | Lead-Free Glaze | Handmade Cookware' },
+  { id: 104, brand: 'MittiCraft', title: 'Terracotta Dahi / Curd Setter Pot', category: 'Clay & Terracotta', price: 899, offer_price: 699, sizes: '1 Litre, 1.5 Litre', image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=85', description: 'An unglazed terracotta curd setter that helps cool and set dahi naturally.', specifications: 'Unglazed Terracotta | Food-Safe | Traditional Artisan Craft' },
+  { id: 105, brand: 'Tawa Mitti', title: 'Unglazed Clay Tawa for Roti', category: 'Clay & Terracotta', price: 1099, offer_price: 849, sizes: '10 Inch, 12 Inch', image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85', description: 'A heavy, unglazed clay tawa designed for evenly cooked traditional rotis.', specifications: 'Natural Clay | Gas and Tawa Safe | Chemical-Free' },
+  { id: 106, brand: 'Kala Green', title: 'Hand-Painted Terracotta Table Planters (Set of 3)', category: 'Clay & Terracotta', price: 1299, offer_price: 999, sizes: 'Set of 3', image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85', description: 'Three hand-painted terracotta table planters made in coordinated earthy colours.', specifications: 'Hand-Painted | Biodegradable | Natural Drainage Holes' },
+
+  { id: 107, brand: 'KhadiVeda', title: 'Pure Handspun Khadi Cotton Mens Kurta (Off-White)', category: 'Handloom & Natural Fabrics', price: 2199, offer_price: 1699, sizes: 'S, M, L, XL', image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85', description: 'A breathable off-white mens kurta handwoven from pure handspun khadi cotton.', specifications: 'Pure Khadi Cotton | Handspun | Natural Colour | Artisan Made' },
+  { id: 108, brand: 'EarthWeave', title: 'Organic Hemp & Cotton Everyday Tote Bag', category: 'Handloom & Natural Fabrics', price: 799, offer_price: 599, sizes: 'Medium, Large', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85', description: 'A sturdy everyday tote woven from organically grown hemp and cotton fibres.', specifications: 'Organic Cotton Hemp Blend | Reusable | Plastic-Free' },
+  { id: 109, brand: 'Prakriti Looms', title: 'Handwoven Kala Cotton Dupatta / Stole', category: 'Handloom & Natural Fabrics', price: 1199, offer_price: 899, sizes: 'Standard', image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=900&q=85', description: 'An unbleached kala cotton stole handwoven with a soft, naturally textured finish.', specifications: 'Kala Cotton | Natural Fibre | Handwoven | Low-Impact Dye' },
+  { id: 110, brand: 'Neel Aangan', title: 'Natural Indigo Dyed Block-Print Cotton Shirt', category: 'Handloom & Natural Fabrics', price: 1899, offer_price: 1499, sizes: 'S, M, L, XL', image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85', description: 'Natural indigo block-print shirt made from breathable cotton by small artisan studios.', specifications: 'Natural Indigo | Hand Block-Printed | Plastic-Free Packaging' },
+  { id: 111, brand: 'Saanjh Home', title: 'Unbleached Mulmul Cotton Bedsheet Set', category: 'Handloom & Natural Fabrics', price: 2499, offer_price: 1999, sizes: 'Double Bed', image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85', description: 'A soft double-bed bedsheet set in unbleached mulmul cotton with two pillow covers.', specifications: 'Unbleached Mulmul | Natural Cotton | Skin-Safe | 3-Piece Set' },
+  { id: 112, brand: 'Sabai Sutra', title: 'Handcrafted Sabai Grass & Cotton Table Mats', category: 'Handloom & Natural Fabrics', price: 999, offer_price: 749, sizes: 'Set of 4, Set of 6', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85', description: 'Woven sabai grass table mats bordered with leftover natural cotton yarn.', specifications: 'Sabai Grass | Cotton Border | Handwoven | Compostable' },
+
+  { id: 113, brand: 'BambooRoot', title: 'Double-Wall Insulated Bamboo Water Bottle (500ml)', category: 'Bamboo & Woodcraft', price: 1499, offer_price: 1199, sizes: '500 ml', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85', description: 'A 500 ml double-wall reusable bottle with a responsibly sourced bamboo outer shell.', specifications: '500ml | BPA-Free | Reusable | Renewable Bamboo' },
+  { id: 114, brand: 'VanUrja', title: 'Charcoal Bristle Bamboo Toothbrushes (Pack of 4)', category: 'Bamboo & Woodcraft', price: 499, offer_price: 349, sizes: 'Pack of 4', image: 'https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=900&q=85', description: 'Four bamboo toothbrushes with charcoal-infused bristles and compostable handles.', specifications: 'Pack of 4 | Compostable Handle | BPA-Free Bristles' },
+  { id: 115, brand: 'Neem Saara', title: 'Pure Neem Wood Anti-Static Comb Set', category: 'Bamboo & Woodcraft', price: 599, offer_price: 449, sizes: 'Set of 2', image: 'https://images.unsplash.com/photo-1563178406-4cdc2923acbc?auto=format&fit=crop&w=900&q=85', description: 'Two hand-cut neem wood combs designed to reduce static and gentle hair snagging.', specifications: 'Natural Neem Wood | Hand-Finished | Plastic-Free Set' },
+  { id: 116, brand: 'BambooRoot', title: 'Handwoven Bamboo Laundry & Storage Basket', category: 'Bamboo & Woodcraft', price: 1799, offer_price: 1399, sizes: 'Large', image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=85', description: 'A handwoven bamboo basket for laundry, linens, toys or sustainable storage.', specifications: 'Natural Bamboo | Reinforced Base | Handwoven | Reusable' },
+  { id: 117, brand: 'KaffiLeaf', title: 'Bamboo Fiber Reusable Coffee Travel Mug', category: 'Bamboo & Woodcraft', price: 899, offer_price: 699, sizes: '350 ml', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85', description: 'A 350 ml reusable bamboo-fibre coffee mug with a leak-resistant natural lid.', specifications: '350ml | BPA-Free | Reusable | Low-Waste Travel Mug' },
+  { id: 118, brand: 'Vanakara', title: 'Handcrafted Acacia Wood Salad Bowl & Spoons', category: 'Bamboo & Woodcraft', price: 1599, offer_price: 1299, sizes: 'Bowl + 2 Spoons', image: 'https://images.unsplash.com/photo-1528712306091-ed0763094c98?auto=format&fit=crop&w=900&q=85', description: 'Acacia wood salad bowl with two smooth serving spoons, carved and polished by hand.', specifications: 'Natural Acacia | Hand-Carved | Food-Safe Oil Finish' },
+
+  { id: 119, brand: 'Nari Nirmal', title: 'Polished Coconut Shell Soup Bowls (Set of 2)', category: 'Zero-Waste & Natural Essentials', price: 699, offer_price: 499, sizes: 'Set of 2', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85', description: 'Two polished upcycled coconut-shell bowls for soups, desserts and snacks.', specifications: 'Upcycled Coconut Shell | Food-Safe Polish | Handmade' },
+  { id: 120, brand: 'EarthWeave', title: 'Heavy-Duty Braided Jute Grocery Shopping Bag', category: 'Zero-Waste & Natural Essentials', price: 899, offer_price: 649, sizes: 'Large', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85', description: 'A reinforced braided jute grocery bag for repeated heavy-duty shopping trips.', specifications: '100% Jute | Reinforced Handles | Plastic-Free | Reusable' },
+  { id: 121, brand: 'ZeroVriksh', title: 'Organic Beeswax Reusable Food Wraps (Assorted Sizes)', category: 'Zero-Waste & Natural Essentials', price: 999, offer_price: 749, sizes: 'Set of 3, Set of 5', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=85', description: 'Cotton food wraps coated with organic beeswax, resin and jojoba oil for reusable food storage.', specifications: 'Assorted Sizes | Reusable | Compostable | Plastic-Free' },
+  { id: 122, brand: 'Prakriti Care', title: 'Natural Ridge Gourd (Torai) Body Loofah (Pack of 3)', category: 'Zero-Waste & Natural Essentials', price: 549, offer_price: 399, sizes: 'Pack of 3', image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85', description: 'Three fully dried, naturally grown ridge-gourd body loofahs for plastic-free bathing.', specifications: '100% Plant Fibre | Pack of 3 | Compostable | Zero Plastic' },
+  { id: 123, brand: 'Neem Saara', title: 'Cold-Processed Neem & Tulsi Handmade Bathing Bars', category: 'Zero-Waste & Natural Essentials', price: 649, offer_price: 499, sizes: 'Pack of 3, Pack of 5', image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85', description: 'Cold-processed bathing bars enriched with neem, tulsi and skin-friendly plant oils.', specifications: 'Vegan | Cold-Processed | Organic Herbs | Palm-Oil Free' },
+  { id: 124, brand: 'ZeroVriksh', title: 'Copper Tongue Cleaner & Bamboo Earbuds Zero-Waste Kit', category: 'Zero-Waste & Natural Essentials', price: 599, offer_price: 449, sizes: '2-Piece Kit', image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=85', description: 'A reusable copper tongue cleaner paired with bamboo-stem earbuds for a low-waste daily kit.', specifications: 'Reusable Copper | Bamboo Stems | Plastic-Free | 2-Piece Kit' }
+];
+
 export const Dashboard = () => {
   const navigate = useNavigate();
+  const ecoFallbackImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23edf3e8'/%3E%3Cpath d='M400 430c-105-87-113-207-29-253 69 60 81 153 29 253Zm0 0c22-103 91-164 166-145-2 86-67 147-166 145Zm0 0c-27-91-93-139-165-111 11 76 74 119 165 111Z' fill='%236b8f5e'/%3E%3Cpath d='M400 430v-204' stroke='%234b6741' stroke-width='12' stroke-linecap='round'/%3E%3Ctext x='400' y='520' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' fill='%234b6741'%3EEcoBazaar%3C/text%3E%3C/svg%3E";
+  const handleImageError = (event) => {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = ecoFallbackImage;
+  };
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const [selectedSizes, setSelectedSizes] = useState({});
@@ -49,9 +84,9 @@ export const Dashboard = () => {
 
   // --- 5. Customer Reviews Data ---
   const reviewsData = [
-    { id: 1, name: "Aarav Sharma", comment: "Amazing eco-friendly quality! Fast delivery too.", rating: 5 },
-    { id: 2, name: "Priya Verma", comment: "Loved the sustainable packaging and fabric feel.", rating: 5 },
-    { id: 3, name: "Rahul Singh", comment: "Great collection and genuine green products.", rating: 4 }
+    { id: 1, name: "Aarav Sharma", comment: "The terracotta kulhad set feels genuinely handmade. It arrived plastic-free and the clay finish is beautiful.", rating: 5 },
+    { id: 2, name: "Priya Verma", comment: "The organic khadi kurta is soft, breathable, and clearly crafted by artisans. Sustainable packaging was a lovely touch.", rating: 5 },
+    { id: 3, name: "Rahul Singh", comment: "My bamboo bottle and neem comb are excellent daily replacements for plastic. Good quality and honest eco-friendly materials.", rating: 5 }
   ];
 
   // --- 6. Sorting State ---
@@ -61,42 +96,37 @@ export const Dashboard = () => {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
 
-  // Fashion slides data
+  // Sustainable artisan slides
   const slidesData = [
     {
-      title: "BIG FASHION FESTIVAL",
-      subtitle: "50% - 80% Off | Top Clothing Brands",
-      image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop&q=80"
+      title: "SWITCH TO PURE CLAY",
+      subtitle: "Handcrafted Terracotta & Clayware | 100% Plastic-Free Living",
+      image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=85"
     },
     {
-      title: "TRENDY STREETWEAR",
-      subtitle: "New Styles | Hoodies, Jackets & Denims",
-      image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&auto=format&fit=crop&q=80"
+      title: "HANDWOVEN NATURAL KHADI",
+      subtitle: "Organic Cotton & Raw Linen | Made by Indian Weavers",
+      image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1200&q=85"
     },
     {
-      title: "ETHNIC & PARTY WEAR",
-      subtitle: "Flat 40% OFF | Elegant Kurtas & Dresses",
-      image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80"
+      title: "BAMBOO EVERYDAY ESSENTIALS",
+      subtitle: "Reusable Bottles, Toothbrushes & Storage | Plastic-Free Choices",
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85"
     },
     {
-      title: "CASUAL WEAR COLLECTION",
-      subtitle: "Flat 30% OFF | Elegant Casual Outfits",
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS8X38EO7TBcQ2bQn9kLJ5G0VkAH7G2f-l00gPFKNJTw&s=10"
+      title: "ZERO-WASTE DAILY ROUTINE",
+      subtitle: "Jute, Coconut Shell & Beeswax | Natural Alternatives",
+      image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85"
     },
     {
-      title: "OFFICIAL WEAR COLLECTION",
-      subtitle: "Flat 30% OFF | Elegant Office Outfits",
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVJxJwaGZVB3nkQ9olBTziRIcCsFmBgwIROvDFw1eotg&s=10"
-    },
-    {
-      title: "HOT FASHION ",
-      subtitle: "50% - 80% Off | Top Clothing Brands",
-      image: "https://media.istockphoto.com/id/637230232/photo/girl-on-the-rooftop.jpg?s=612x612&w=0&k=20&c=eiCtSKFLJc5AG1rekQjk7XCMJ5irePGQJOkMNog5HZk="
+      title: "ARTISAN CRAFTS WITH A PURPOSE",
+      subtitle: "Handmade by Rural Artisans | Better for Earth and Livelihoods",
+      image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85"
     }
   ];
 
   // States for products, search, and category filtering
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(() => ecoCatalog);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -179,20 +209,29 @@ export const Dashboard = () => {
         if (res.data && res.data.length > 0) {
           const formattedProducts = res.data.map(item => ({
             id: item.id || item._id,
-            brand: item.brand || 'FashionBrand',
+            brand: item.brand || 'MittiCraft',
             title: item.title || item.name || 'Stylish Outfit',
             description: item.description || '',
-            category: item.category || 'Men Clothing',
-            sizes: item.sizes || 'S, M, L, XL',
+            category: item.category || 'Clay & Terracotta',
+            sizes: item.sizes || 'Standard, Medium, Large',
             price: item.price || 999,
             offer_price: item.offer_price || 499,
             rating: item.rating || '4.5',
-            image: item.image ? (item.image.startsWith('http') ? item.image : `http://localhost:5000/${item.image}`) : 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80'
+            image: item.image ? (item.image.startsWith('http') ? item.image : `http://localhost:5000/${item.image}`) : ecoFallbackImage
           }));
-          setProducts(formattedProducts);
+          const existingTitles = new Set(
+            formattedProducts.map(product => product.title.trim().toLowerCase())
+          );
+          setProducts([
+            ...formattedProducts,
+            ...ecoCatalog.filter(product => !existingTitles.has(product.title.trim().toLowerCase()))
+          ]);
+        } else {
+          setProducts(ecoCatalog);
         }
       } catch (err) {
         console.error("Failed to fetch products from server, loading fallback", err);
+        setProducts(ecoCatalog);
       }
     };
 
@@ -279,60 +318,60 @@ export const Dashboard = () => {
 
   const promoCards = [
     {
-      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300',
-      imageAlt: 'Casual Sneakers',
-      title: 'Casual-Day Picks',
-      offer: 'MIN. 50% OFF',
-      brands: ['KAKA RABBIT', 'U.S. POLO']
+      image: 'https://images.unsplash.com/photo-1576020799627-aeac74d58064?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Handcrafted terracotta clayware',
+      title: 'Mitti Kitchen',
+      offer: 'FROM 20% OFF',
+      brands: ['MittiCraft', 'Ghar Mitti']
     },
     {
-      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300',
-      imageAlt: 'Precision Watches',
-      title: 'Precision Crafted',
-      offer: '20-50% OFF',
-      brands: ['CASIO', 'TITAN']
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300',
-      imageAlt: 'Herbal Bliss skincare',
-      title: 'Herbal Bliss',
+      image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Handwoven organic khadi fabric',
+      title: 'Natural Textiles',
       offer: 'MIN. 25% OFF',
-      brands: ['KAMA', 'BIOTIQUE']
+      brands: ['KhadiVeda', 'Prakriti Looms']
     },
     {
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_J30XhvqiKRgmVYef9BPBhtqoozZXhlLTT11syiWSKQ&s',
-      imageAlt: 'Active sportswear',
-      title: 'Active Wear',
-      offer: 'MIN. 45% OFF',
-      brands: ['adidas', 'PUMA']
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=300',
-      imageAlt: 'Durable cookware',
-      title: 'Durable Cookware',
-      offer: 'Under ₹1599',
-      brands: ['Pigeon', 'Prestige']
-    },
-    {
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-QGNtUbQpftsXNW5tvyojEPd6G35EHSaQ4AXa4IrX6g&s=10',
-      imageAlt: 'Luxury Fashion',
-      title: 'Luxury Fashion',
+      image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Reusable bamboo essentials',
+      title: 'Bamboo Daily',
       offer: 'MIN. 30% OFF',
-      brands: ['ZARA', 'H&M']
+      brands: ['BambooRoot', 'VanUrja']
     },
     {
-      image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=300',
-      imageAlt: 'Eco friendly workspace',
-      title: 'Eco Workspace',
+      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Natural coconut shell bowl',
+      title: 'Coconut & Jute',
+      offer: 'FROM 35% OFF',
+      brands: ['Nari Nirmal', 'EarthWeave']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Handmade biodegradable daily care',
+      title: 'Earth-Friendly Care',
+      offer: 'UNDER ₹599',
+      brands: ['Neem Saara', 'Prakriti Care']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Zero-waste reusable essentials',
+      title: 'Plastic-Free Living',
+      offer: 'MIN. 30% OFF',
+      brands: ['ZeroVriksh', 'EarthSip']
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Handcrafted artisan pottery',
+      title: 'Artisan Home',
       offer: 'MIN. 35% OFF',
-      brands: ['IKEA', 'MUJI']
+      brands: ['MittiCraft', 'Kala Green']
     },
     {
-      image: 'https://images.unsplash.com/photo-1501554728187-ce583db33af7?w=300',
-      imageAlt: 'Outdoor travel essentials',
-      title: 'Travel Essentials',
+      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Natural handcrafted household goods',
+      title: 'Green Travel',
       offer: 'MIN. 40% OFF',
-      brands: ['WILDCRAFT', 'NIKE']
+      brands: ['EarthWeave', 'BambooRoot']
     }
   ];
 
@@ -355,15 +394,13 @@ export const Dashboard = () => {
           <ul className="nav-links">
 
             <li>
-              <Link to="/dashboard" onClick={() => handleNavCategory('Men Clothing')}>Men</Link>
+              <Link to="/dashboard" onClick={() => handleNavCategory('Clay & Terracotta')}>Clayware</Link>
             </li>
-
             <li>
-              <Link to="/dashboard" onClick={() => handleNavCategory('Women Clothing')}>Women</Link>
+              <Link to="/dashboard" onClick={() => handleNavCategory('Handloom & Natural Fabrics')}>Handloom</Link>
             </li>
-
             <li>
-              <Link to="/dashboard" onClick={() => handleNavCategory('Kids')}>Kids</Link>
+              <Link to="/dashboard" onClick={() => handleNavCategory('Bamboo & Woodcraft')}>Bamboo</Link>
             </li>
 
             <li>
@@ -478,42 +515,42 @@ export const Dashboard = () => {
                 <Link to="/checkout" className="explore-btn">EXPLORE NOW</Link>
               </div>
               <div className="banner-image">
-                <img src={slide.image} alt={slide.title} />
+                <img src={slide.image} alt={slide.title} onError={handleImageError} />
               </div>
             </div>
           ))}
         </div>
         <div className="weather-section">
-          <h2 className="section-header-title">Shop By Weather & Season</h2>
+          <h2 className="section-header-title">Natural Living for Every Season</h2>
           <div className="weather-grid">
 
             {/* Card 1: Summer */}
-            <div className="weather-card" onClick={() => navigate('/category/summer')}>
-              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500" alt="Summer Breeze" />
+            <div className="weather-card" onClick={() => handleNavCategory('Clay & Terracotta')}>
+              <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=85" alt="Handmade terracotta clayware" onError={handleImageError} />
               <div className="weather-overlay">
-                <span>☀️ Summer Breeze</span>
-                <h3>Light Linen & Cotton</h3>
-                <p>Breathable outfits for hot days</p>
+                <span>☀️ Summer Cool</span>
+                <h3>Pure Clay & Matka</h3>
+                <p>Natural cooling and handcrafted utility</p>
               </div>
             </div>
 
             {/* Card 2: Monsoon */}
-            <div className="weather-card" onClick={() => navigate('/category/monsoon')}>
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy9DAbeKzMwf7Ku7F7y1aFi7pXcWSJoDJa3Mqk-FoMfQ&s=10" alt="Monsoon Comfort" />
+            <div className="weather-card" onClick={() => handleNavCategory('Zero-Waste & Natural Essentials')}>
+              <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=85" alt="Plastic-free monsoon essentials" onError={handleImageError} />
               <div className="weather-overlay">
-                <span>🌧️ Monsoon Comfort</span>
-                <h3>Quick-Dry Fabrics</h3>
-                <p>Stay cozy and stylish in rains</p>
+                <span>🌧️ Rain Ready</span>
+                <h3>Jute & Zero-Waste</h3>
+                <p>Durable natural alternatives</p>
               </div>
             </div>
 
             {/* Card 3: Winter */}
-            <div className="weather-card" onClick={() => navigate('/category/winter')}>
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdgW9qgHqUA_YMQoNViM57ryjMz7uLZ-7WiZOjuSgW-g&s=10" alt="Winter Earth" />
+            <div className="weather-card" onClick={() => handleNavCategory('Handloom & Natural Fabrics')}>
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Natural handloom textiles" onError={handleImageError} />
               <div className="weather-overlay">
-                <span>❄️ Earth Knitwear</span>
-                <h3>Recycled Wool & Knits</h3>
-                <p>Warm layers made sustainably</p>
+                <span>❄️ Earth Warmth</span>
+                <h3>Raw Linen & Khadi</h3>
+                <p>Warm, breathable natural layers</p>
               </div>
             </div>
 
@@ -536,7 +573,7 @@ export const Dashboard = () => {
                 {promoCards.map((card) => (
                   <div className="promo-banner-card" key={`${copy}-${card.title}`}>
                     <div className="promo-card-top">
-                      <img src={card.image} alt={card.imageAlt} />
+                      <img src={card.image} alt={card.imageAlt} onError={handleImageError} />
                       <div className="promo-overlay-content">
                         <h3>{card.title}</h3>
                         <p>{card.offer}</p>
@@ -647,32 +684,32 @@ export const Dashboard = () => {
         </div>
         <div className="bento-banner-container">
           {/* Left Big Main Hero Banner */}
-          <div className="bento-main-hero" onClick={() => navigate('/category/ethnic')}>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNoBRet5XKltaEQIVdfumVF93inQ87zOj0YkJeRp5ZpA&s=10" alt="Sustainable Ethnic Wear" />
+          <div className="bento-main-hero" onClick={() => handleNavCategory('Handloom & Natural Fabrics')}>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85" alt="Handwoven organic khadi textiles" onError={handleImageError} />
             <div className="bento-overlay">
-              <span>✨ Exclusive Collection</span>
-              <h2>Sustainably Crafted Ethnic Wear</h2>
-              <p>Flat 40% OFF on Elegant Kurtas & Handcrafted Dresses</p>
+              <span>🧵 Artisan Collection</span>
+              <h2>Handwoven Khadi & Organic Cotton</h2>
+              <p>Natural fabrics crafted by Indian weavers</p>
             </div>
           </div>
 
           {/* Right Stacked Mini Banners */}
           <div className="bento-side-stack">
-            <div className="bento-sub-banner" onClick={() => navigate('/category/denims')}>
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMvlvqkrDfijKqmMrIZGDBajcpQxcV47xuU5pDoSGHKA&s=10" alt="Casual Denims" />
+            <div className="bento-sub-banner" onClick={() => handleNavCategory('Clay & Terracotta')}>
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Handcrafted clay planters" onError={handleImageError} />
               <div className="bento-overlay" style={{ padding: '16px' }}>
-                <span style={{ background: '#2e7d32' }}>🌿 Eco Denims</span>
-                <h3 style={{ fontSize: '16px', margin: '0 0 2px 0' }}>Casual Denims</h3>
-                <p style={{ fontSize: '11px' }}>Min. 50% OFF</p>
+                <span style={{ background: '#2e7d32' }}>🌿 Terracotta Living</span>
+                <h3 style={{ fontSize: '16px', margin: '0 0 2px 0' }}>Clay Planters</h3>
+                <p style={{ fontSize: '11px' }}>Handmade by Rural Artisans</p>
               </div>
             </div>
 
-            <div className="bento-sub-banner" onClick={() => navigate('/category/jackets')}>
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStavAM-28gGdSEexJ-hZAyr6IfkxcTVO-ZXd4UsfOg5g&s=10://images.unsplash.com/photo-1551028719-00167b16eac5?w=500" alt="Winter Jackets" />
+            <div className="bento-sub-banner" onClick={() => handleNavCategory('Bamboo & Woodcraft')}>
+              <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85" alt="Reusable bamboo essentials" onError={handleImageError} />
               <div className="bento-overlay" style={{ padding: '16px' }}>
-                <span style={{ background: '#00acc1' }}>❄️ Earth Knit</span>
-                <h3 style={{ fontSize: '16px', margin: '0 0 2px 0' }}>Stylish Jackets</h3>
-                <p style={{ fontSize: '11px' }}>Starting at ₹699</p>
+                <span style={{ background: '#00acc1' }}>🎋 Bamboo Root</span>
+                <h3 style={{ fontSize: '16px', margin: '0 0 2px 0' }}>Daily Bamboo</h3>
+                <p style={{ fontSize: '11px' }}>Reusable & Plastic-Free</p>
               </div>
             </div>
           </div>
@@ -746,11 +783,11 @@ export const Dashboard = () => {
               </span>
 
               <h2 className="section-title">
-                Trending Clothing Styles
+                EcoBazaar Artisan Collection
               </h2>
 
               <p>
-                Discover sustainable styles curated just for you.
+                Discover handmade, biodegradable, and plastic-free essentials curated for conscious living.
               </p>
 
             </div>
@@ -807,12 +844,10 @@ export const Dashboard = () => {
 
                 {[
                   'All',
-                  'Men Clothing',
-                  'Women Clothing',
-                  'Kids',
-                  'Home',
-                  'Beauty',
-                  'Footwear'
+                  'Clay & Terracotta',
+                  'Handloom & Natural Fabrics',
+                  'Bamboo & Woodcraft',
+                  'Zero-Waste & Natural Essentials'
                 ].map((cat) => (
 
                   <button
@@ -895,6 +930,7 @@ export const Dashboard = () => {
                     <img
                       src={product.image}
                       alt={product.title || product.name || 'Saved product'}
+                      onError={handleImageError}
                     />
                     <div className="wishlist-preview-details">
                       <span>{product.brand || 'EcoBazaar'}</span>
@@ -982,6 +1018,7 @@ export const Dashboard = () => {
                       }
                       alt={product.title || product.name || 'Product'}
                       className="eco-product-image"
+                      onError={handleImageError}
                     />
 
                     {/* Eco Badge */}
@@ -1352,7 +1389,7 @@ export const Dashboard = () => {
               <button className="modal-close-btn" onClick={() => setQuickViewProduct(null)}>&times;</button>
               <div className="modal-content-grid">
                 <div className="modal-image-box">
-                  <img src={quickViewProduct.image} alt={quickViewProduct.title} />
+                  <img src={quickViewProduct.image} alt={quickViewProduct.title} onError={handleImageError} />
                 </div>
                 <div className="modal-details-box">
                   <span className="modal-brand">{quickViewProduct.brand}</span>
@@ -1364,12 +1401,12 @@ export const Dashboard = () => {
                       <span className="modal-original-price">₹{quickViewProduct.price}</span>
                     )}
                   </div>
-                  <p className="modal-desc">{quickViewProduct.description || "A wonderful eco-friendly fashion piece designed for sustainable style and everyday comfort."}</p>
+                  <p className="modal-desc">{quickViewProduct.description || "An authentic, artisan-crafted eco-friendly essential made with natural or renewable materials."}</p>
 
                   <div className="modal-sizes">
                     <label>Available Sizes:</label>
                     <div className="size-pills">
-                      {(quickViewProduct.sizes || "S, M, L, XL").split(',').map(size => (
+                      {(quickViewProduct.sizes || "Standard, Medium, Large").split(',').map(size => (
                         <span key={size.trim()} className="size-badge">{size.trim()}</span>
                       ))}
                     </div>
@@ -1432,9 +1469,9 @@ export const Dashboard = () => {
           <div className="footer-section">
             <h3>ONLINE SHOPPING</h3>
             <ul>
-              <li><Link to="/dashboard">Men's Clothing</Link></li>
-              <li><Link to="/dashboard">Women's Clothing</Link></li>
-              <li><Link to="/dashboard">Kid's Wear</Link></li>
+              <li><Link to="/dashboard" onClick={() => handleNavCategory('Clay & Terracotta')}>Clay & Terracotta</Link></li>
+              <li><Link to="/dashboard" onClick={() => handleNavCategory('Handloom & Natural Fabrics')}>Handloom & Natural Fabrics</Link></li>
+              <li><Link to="/dashboard" onClick={() => handleNavCategory('Bamboo & Woodcraft')}>Bamboo & Woodcraft</Link></li>
               <li>
                 <button
                   onClick={handleSellerPortalClick}

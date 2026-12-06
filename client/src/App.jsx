@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Login } from './pages/Login';
 import Signup from './pages/Signup';
 import { Dashboard } from './pages/Dashboard';
@@ -7,26 +7,7 @@ import SellerUpload from './pages/SellerUpload';
 import { CheckoutCart } from './pages/CheckoutCart';
 import AdminLogin from './pages/AdminLogin';
 import { AdminPanel } from './pages/AdminPanel';
-
-
-// Security Check Component (Bina login ke page kholne se rokega)
-const ProtectedRoute = ({ children, allowedRole }) => {
-  const storedUser = localStorage.getItem('user');
-
-  // 1. Agar login hi nahi hai, toh login page par bhej do
-  if (!storedUser) {
-    return <Navigate to="/login" replace />;
-  }
-
-  const user = JSON.parse(storedUser);
-
-  // 2. Agar seller role chahiye par user buyer hai, toh dashboard par bhej do
-  if (allowedRole && user.role !== allowedRole) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  return children;
-};
+import { ProtectedRoute } from './components/ProtectedRoute';
 
 function App() {
   return (
@@ -39,9 +20,16 @@ function App() {
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminPanel />} />
 
-        {/* Dashboard (Public ya jaisa tera flow hai) */}
+        {/* Public storefront */}
         <Route path="/" element={<Dashboard />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute allowedRole="buyer">
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Protected Checkout Route (Koi bhi logged-in user khol sakta hai) */}
         <Route

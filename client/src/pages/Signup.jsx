@@ -21,7 +21,7 @@ export const Signup = () => {
                     name,
                     email,
                     password,
-                    role
+                    role: role.toLowerCase()
                 }
             );
 
